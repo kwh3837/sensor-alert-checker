@@ -21,11 +21,20 @@ def summary(records):
     ]
 
 
+def show_bars(records):
+    print("\n온도 상황판")
+    for time, temperature in sorted(records, key=lambda row: row[0]):
+        bar = "■" * max(0, int(temperature - 45))
+        alert = " 경보" if temperature > THRESHOLD else ""
+        print(f"{time} {temperature:.1f}도 {bar}{alert}".rstrip())
+
+
 def main():
     records = load_records()
     print(TITLE)
     for label, value in summary(records):
         print(f"{label}: {value}")
+    show_bars(records)
 
 
 if __name__ == "__main__":
